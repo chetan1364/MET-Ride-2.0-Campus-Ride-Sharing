@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tab 2: Rides (Active / Waiting / Completed sub-tabs) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical">
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/ridesSubTabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tabGravity="fill"
+        app:tabMode="fixed"
+        app:tabSelectedTextColor="@color/violet_primary"
+        app:tabIndicatorColor="@color/violet_primary"
+        app:tabTextColor="?attr/colorOnSurface" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAdminRides"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingVertical="8dp"
+            android:paddingHorizontal="12dp" />
+
+        <ProgressBar
+            android:id="@+id/progressAdminRides"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/cherry_primary"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvAdminNoRides"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="No rides found in this category"
+            android:textColor="?attr/colorOnBackground"
+            android:alpha="0.6"
+            android:textSize="14sp"
+            android:fontFamily="@font/inter_medium"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+</LinearLayout>

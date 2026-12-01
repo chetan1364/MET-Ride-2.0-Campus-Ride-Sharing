@@ -1,0 +1,708 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  fragment_profile.xml — Profile screen (light-theme).
+  Adds:
+   - Verification status banner (top, server-driven)
+   - Two upload cards: ID Verification + Fee Receipt
+   - Remaining ride history section
+  All colours via theme attrs / named colors — no hardcoded dark_*.
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/layoutProfileScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?android:attr/colorBackground"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="100dp">
+
+        <!-- ── Verification Banner (server-driven, top of screen) ── -->
+        <LinearLayout
+            android:id="@+id/bannerVerification"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:visibility="gone"
+            tools:background="@color/warning_amber"
+            tools:visibility="visible">
+
+            <ImageView
+                android:id="@+id/ivBannerIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_alert_triangle"
+                app:tint="@color/white"
+                android:contentDescription="" />
+
+            <TextView
+                android:id="@+id/tvBannerMessage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="Verification pending"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:fontFamily="@font/inter_medium"
+                tools:text="Upload your ID and receipt to keep using METRIDE. 36 hours remaining." />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBannerAction"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Upload"
+                android:textColor="@color/white"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:fontFamily="@font/inter_semibold" />
+
+        </LinearLayout>
+
+        <!-- ── Profile Identity Card ── -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="20dp"
+            app:strokeColor="@color/black_alpha_08"
+            app:strokeWidth="1dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Avatar with gradient border -->
+                <FrameLayout
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="@drawable/bg_gradient_primary">
+
+                    <ImageView
+                        android:id="@+id/ivProfileAvatar"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_user"
+                        app:tint="@color/white"
+                        android:contentDescription="User Avatar" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvProfileName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="MET Member"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="20sp"
+                    android:fontFamily="@font/space_grotesk_bold"
+                    tools:text="Rahul Sharma" />
+
+                <TextView
+                    android:id="@+id/tvProfileEmail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="student@bkc.met.edu"
+                    android:textColor="?attr/colorOnSurface"
+                    android:alpha="0.6"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/inter_regular" />
+
+                <!-- Verification badge (Shown only when verified) -->
+                <LinearLayout
+                    android:id="@+id/layoutVerifiedBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/ivVerificationIcon"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_check_circle"
+                        app:tint="@color/success_green"
+                        android:contentDescription="" />
+
+                    <TextView
+                        android:id="@+id/tvVerificationBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Verified MET BKC Member"
+                        android:textColor="@color/success_green"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/inter_semibold" />
+                </LinearLayout>
+
+                <!-- Status chip (Shown when NOT verified) -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipProfileStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:textSize="12sp"
+                    android:visibility="gone"
+                    app:chipCornerRadius="14dp"
+                    app:chipMinHeight="28dp"
+                    app:chipStrokeWidth="0dp" />
+
+                <!-- Stats row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:background="@color/light_elevated"
+                    android:paddingVertical="12dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvRidesGiven"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="18sp"
+                            android:fontFamily="@font/space_grotesk_bold"
+                            tools:text="12" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Offered"
+                            android:textColor="?attr/colorOnSurface"
+                            android:alpha="0.55"
+                            android:textSize="11sp"
+                            android:fontFamily="@font/inter_regular" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/black_alpha_12" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvRidesTaken"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="18sp"
+                            android:fontFamily="@font/space_grotesk_bold"
+                            tools:text="28" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Taken"
+                            android:textColor="?attr/colorOnSurface"
+                            android:alpha="0.55"
+                            android:textSize="11sp"
+                            android:fontFamily="@font/inter_regular" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/black_alpha_12" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvUserRating"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="5.0 ★"
+                            android:textColor="@color/warning_amber"
+                            android:textSize="18sp"
+                            android:fontFamily="@font/space_grotesk_bold"
+                            tools:text="4.9 ★" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Rating"
+                            android:textColor="?attr/colorOnSurface"
+                            android:alpha="0.55"
+                            android:textSize="11sp"
+                            android:fontFamily="@font/inter_regular" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── Upload section header ── -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="28dp"
+            android:text="Verification Documents"
+            android:textColor="?attr/colorOnBackground"
+            android:textSize="17sp"
+            android:fontFamily="@font/space_grotesk_bold" />
+
+        <!-- ── ID Card Upload Card ── -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardUploadId"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/alabaster_outline"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <!-- Thumbnail / empty state icon -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    app:cardBackgroundColor="@color/alabaster_surface"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/alabaster_outline"
+                    app:strokeWidth="1dp">
+
+                    <ImageView
+                        android:id="@+id/ivIdCardThumb"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/ic_camera"
+                        android:scaleType="centerCrop"
+                        app:tint="@color/text_secondary"
+                        android:contentDescription="ID card" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ID Verification"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp"
+                        android:fontFamily="@font/space_grotesk_bold" />
+
+                    <TextView
+                        android:id="@+id/tvIdStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Tap to upload college ID"
+                        android:textColor="?attr/colorOnSurface"
+                        android:alpha="0.55"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/inter_regular" />
+
+                    <!-- Status chip -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipIdStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:text="Not uploaded"
+                        android:textSize="11sp"
+                        android:visibility="gone"
+                        app:chipBackgroundColor="@color/alabaster_surface"
+                        app:chipStrokeColor="@color/alabaster_outline"
+                        app:chipStrokeWidth="1dp"
+                        tools:visibility="visible"
+                        tools:text="Pending" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvIdReplaceAction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:text="Replace"
+                    android:textColor="@color/cherry_primary"
+                    android:textSize="12sp"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <!-- Progress / Upload icon -->
+                <ProgressBar
+                    android:id="@+id/progressIdUpload"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="@color/cherry_primary"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/ivIdUploadArrow"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="?attr/colorOnSurface"
+                    android:alpha="0.4"
+                    android:contentDescription="" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── Fee Receipt Upload Card ── -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardUploadReceipt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="10dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/alabaster_outline"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    app:cardBackgroundColor="@color/alabaster_surface"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/alabaster_outline"
+                    app:strokeWidth="1dp">
+
+                    <ImageView
+                        android:id="@+id/ivReceiptThumb"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/ic_fuel"
+                        android:scaleType="centerCrop"
+                        app:tint="@color/text_secondary"
+                        android:contentDescription="Fee receipt" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Fee Receipt"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp"
+                        android:fontFamily="@font/space_grotesk_bold" />
+
+                    <TextView
+                        android:id="@+id/tvReceiptStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Tap to upload payment receipt"
+                        android:textColor="?attr/colorOnSurface"
+                        android:alpha="0.55"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/inter_regular" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipReceiptStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:text="Not uploaded"
+                        android:textSize="11sp"
+                        android:visibility="gone"
+                        app:chipBackgroundColor="@color/alabaster_surface"
+                        app:chipStrokeColor="@color/alabaster_outline"
+                        app:chipStrokeWidth="1dp"
+                        tools:visibility="visible"
+                        tools:text="Pending" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvReceiptReplaceAction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:text="Replace"
+                    android:textColor="@color/cherry_primary"
+                    android:textSize="12sp"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <ProgressBar
+                    android:id="@+id/progressReceiptUpload"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="@color/cherry_primary"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/ivReceiptUploadArrow"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="?attr/colorOnSurface"
+                    android:alpha="0.4"
+                    android:contentDescription="" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── Ride History header ── -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="28dp"
+            android:text="Ride History"
+            android:textColor="?attr/colorOnBackground"
+            android:textSize="17sp"
+            android:fontFamily="@font/space_grotesk_bold" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRideHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:nestedScrollingEnabled="false" />
+
+        <TextView
+            android:id="@+id/tvEmptyHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:padding="20dp"
+            android:text="No completed rides yet"
+            android:textColor="?attr/colorOnBackground"
+            android:alpha="0.5"
+            android:textSize="13sp"
+            android:fontFamily="@font/inter_regular"
+            android:visibility="gone" />
+
+        <!-- ── Sign Out button ── -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogout"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="32dp"
+            android:text="Sign Out"
+            android:textColor="@color/cherry_primary"
+            android:textAllCaps="false"
+            app:strokeColor="@color/cherry_primary"
+            app:icon="@drawable/ic_logout"
+            app:iconTint="@color/cherry_primary"
+            app:cornerRadius="16dp" />
+
+        <!-- ── About Screen Button ── -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAbout"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="8dp"
+            android:text="About MET RIDE"
+            android:textColor="@color/dark_text_secondary"
+            android:textAllCaps="false"
+            app:icon="@drawable/ic_info"
+            app:iconTint="@color/dark_text_secondary" />
+
+        <!-- ── Dynamic Copyright Text ── -->
+        <TextView
+            android:id="@+id/tvProfileCopyright"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="32dp"
+            android:gravity="center"
+            android:text="© 2026 MET BKC · MET RIDE. All rights reserved."
+            android:textColor="@color/dark_text_muted"
+            android:textSize="12sp"
+            android:fontFamily="@font/inter_regular" />
+
+    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ── Full-screen Blocked State Overlay ── -->
+    <LinearLayout
+        android:id="@+id/layoutBlockedState"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?android:attr/colorBackground"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="28dp"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:src="@drawable/ic_alert_triangle"
+            app:tint="@color/cherry_primary"
+            android:contentDescription="Account Blocked" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Account Blocked"
+            android:textColor="@color/cherry_primary"
+            android:textSize="24sp"
+            android:fontFamily="@font/space_grotesk_bold" />
+
+        <TextView
+            android:id="@+id/tvBlockedReason"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Your account is locked because verification was not completed within the deadline.\nPlease submit your ID and fee receipt or contact campus support."
+            android:textColor="?attr/colorOnSurface"
+            android:alpha="0.75"
+            android:textSize="14sp"
+            android:lineSpacingExtra="4dp"
+            android:fontFamily="@font/inter_regular" />
+
+        <!-- Upload College ID Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBlockedUploadId"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="32dp"
+            android:text="Upload College ID Card"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:fontFamily="@font/space_grotesk_bold"
+            app:icon="@drawable/ic_camera"
+            app:iconTint="@color/white"
+            app:cornerRadius="16dp"
+            app:backgroundTint="@color/cherry_primary" />
+
+        <!-- Upload Fee Receipt Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBlockedUploadReceipt"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:text="Upload Fee Receipt"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:fontFamily="@font/space_grotesk_bold"
+            app:icon="@drawable/ic_fuel"
+            app:iconTint="@color/white"
+            app:cornerRadius="16dp"
+            app:backgroundTint="@color/cherry_primary" />
+
+        <!-- Contact Support Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBlockedSupport"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:text="Contact Campus Support"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textColor="@color/cherry_primary"
+            app:strokeColor="@color/cherry_primary"
+            app:cornerRadius="14dp" />
+
+        <!-- Sign Out Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBlockedLogout"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Sign Out"
+            android:textColor="@color/cherry_primary"
+            android:textAllCaps="false"
+            app:icon="@drawable/ic_logout"
+            app:iconTint="@color/cherry_primary" />
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="40dp">
+
+        <!-- ── Student Login Container ──────────────────────────────────────── -->
+        <LinearLayout
+            android:id="@+id/layoutStudentLogin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Welcome Back"
+                android:textColor="@color/dark_text_primary"
+                android:textSize="22sp"
+                android:fontFamily="@font/space_grotesk_bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Sign in using your institutional email ID"
+                android:textColor="@color/dark_text_secondary"
+                android:textSize="13sp"
+                android:fontFamily="@font/inter_regular" />
+
+            <!-- Institutional Email Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEmail"
+                style="@style/Widget.METRide.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:hint="Institutional Email"
+                app:helperText="Must end with @bkc.met.edu"
+                app:helperTextTextColor="@color/dark_text_muted"
+                app:startIconDrawable="@drawable/ic_user"
+                app:startIconTint="@color/dark_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
+                    style="@style/Widget.METRide.TextInputEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"
+                    android:imeOptions="actionNext" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Password Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPassword"
+                style="@style/Widget.METRide.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="Password"
+                app:passwordToggleEnabled="true"
+                app:passwordToggleTint="@color/dark_text_secondary"
+                app:startIconDrawable="@drawable/ic_shield"
+                app:startIconTint="@color/dark_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    style="@style/Widget.METRide.TextInputEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:maxLines="1"
+                    android:importantForAutofill="no"
+                    android:imeOptions="actionDone" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Password Live Strength Hint -->
+            <TextView
+                android:id="@+id/tvPasswordStrength"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/dark_text_muted"
+                android:textSize="12sp"
+                android:fontFamily="@font/inter_regular"
+                android:visibility="gone"
+                tools:text="8+ characters with at least one letter and number" />
+
+            <!-- 6-Digit OTP Boxes Input -->
+            <include
+                android:id="@+id/layoutLoginOtp"
+                layout="@layout/layout_otp_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:visibility="gone" />
+
+            <!-- Mode Toggle (Password vs OTP) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical|end">
+
+                <TextView
+                    android:id="@+id/tvToggleLoginMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sign in with OTP instead"
+                    android:textColor="@color/cherry_primary"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/inter_medium"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="6dp" />
+
+            </LinearLayout>
+
+            <!-- Login / Action Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLoginAction"
+                style="@style/Widget.METRide.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Sign In"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/cherry_primary" />
+
+            <!-- Loading Indicator -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:indeterminateTint="@color/cherry_primary"
+                android:visibility="gone" />
+
+            <!-- Admin Entry Link -->
+            <LinearLayout
+                android:id="@+id/layoutAdminLinkContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_shield"
+                    app:tint="@color/violet_light"
+                    android:contentDescription="Admin" />
+
+                <TextView
+                    android:id="@+id/tvAdminLogin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Admin? Login here"
+                    android:textColor="@color/violet_light"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/inter_medium"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="6dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ── Admin Login Container ────────────────────────────────────────── -->
+        <LinearLayout
+            android:id="@+id/layoutAdminLogin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_shield"
+                    app:tint="@color/violet_primary"
+                    android:contentDescription="Admin Portal" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Administrator Sign In"
+                    android:textColor="@color/dark_text_primary"
+                    android:textSize="22sp"
+                    android:fontFamily="@font/space_grotesk_bold" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Sign in with your administrator credentials"
+                android:textColor="@color/dark_text_secondary"
+                android:textSize="13sp"
+                android:fontFamily="@font/inter_regular" />
+
+            <!-- Inline Server Error Alert -->
+            <LinearLayout
+                android:id="@+id/layoutAdminError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_badge_red"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_alert_triangle"
+                    app:tint="@color/danger_red"
+                    android:contentDescription="Error" />
+
+                <TextView
+                    android:id="@+id/tvAdminError"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:textColor="@color/danger_red"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/inter_medium"
+                    tools:text="Invalid email or password" />
+
+            </LinearLayout>
+
+            <!-- Admin Email Input (Any domain, no @bkc.met.edu restriction) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilAdminEmail"
+                style="@style/Widget.METRide.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:hint="Admin Email"
+                app:startIconDrawable="@drawable/ic_user"
+                app:startIconTint="@color/dark_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etAdminEmail"
+                    style="@style/Widget.METRide.TextInputEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"
+                    android:imeOptions="actionNext" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Admin Password Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilAdminPassword"
+                style="@style/Widget.METRide.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="Password"
+                app:passwordToggleEnabled="true"
+                app:passwordToggleTint="@color/dark_text_secondary"
+                app:startIconDrawable="@drawable/ic_shield"
+                app:startIconTint="@color/dark_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etAdminPassword"
+                    style="@style/Widget.METRide.TextInputEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:maxLines="1"
+                    android:importantForAutofill="no"
+                    android:imeOptions="actionDone" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Admin Sign In Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdminLogin"
+                style="@style/Widget.METRide.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Sign In as Admin"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/cherry_primary" />
+
+            <!-- Admin Loading Indicator -->
+            <ProgressBar
+                android:id="@+id/progressBarAdmin"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:indeterminateTint="@color/cherry_primary"
+                android:visibility="gone" />
+
+            <!-- Return to Student Login Link -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvBackToStudentLogin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Student? Login here"
+                    android:textColor="@color/dark_text_muted"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/inter_medium"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="6dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

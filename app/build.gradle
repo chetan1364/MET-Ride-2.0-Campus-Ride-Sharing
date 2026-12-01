@@ -1,0 +1,128 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.hilt)
+    // alias(libs.plugins.google.services) // Uncomment when google-services.json is added
+}
+
+android {
+    namespace 'com.metbkc.metride'
+    compileSdk 36
+
+    // Read secrets from local.properties (never commit values, only the keys)
+    def localProps = new Properties()
+    def localPropsFile = rootProject.file('local.properties')
+    if (localPropsFile.exists()) localProps.load(localPropsFile.newDataInputStream())
+
+    defaultConfig {
+        applicationId "com.metbkc.metride"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // Backend base URL
+        // Backend base URL - read from local.properties (never hardcode)
+        def baseUrl = localProps.getProperty('BASE_URL', 'http://10.0.2.2:5005/')
+        buildConfigField "String", "BASE_URL", "\"${baseUrl}\""
+
+        // Mappls API key â€” sourced from local.properties; never hardcoded here
+        def mapplsKey = localProps.getProperty('MAPPLS_API_KEY', '')
+        buildConfigField "String", "MAPPLS_API_KEY", "\"${mapplsKey}\""
+        manifestPlaceholders = [
+            MAPPLS_API_KEY: mapplsKey,
+            MAPPLS_SDK_KEY: mapplsKey
+        ]
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+            excludes += '/META-INF/INDEX.LIST'
+            excludes += '/META-INF/DEPENDENCIES'
+        }
+    }
+}
+
+dependencies {
+    // â”€â”€ AndroidX Core â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.constraintlayout
+    implementation libs.androidx.core.ktx
+    implementation libs.activity.ktx
+    implementation libs.swiperefreshlayout
+
+    // â”€â”€ Lifecycle: ViewModel + LiveData â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    implementation libs.lifecycle.viewmodel
+    implementation libs.lifecycle.livedata
+    implementation libs.lifecycle.runtime
+
+    // â”€â”€ Navigation Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    implementation libs.navigation.fragment
+    implementation libs.navigation.ui
+
+    // â”€â”€ Hilt (DI) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    implementation libs.hilt.android
+    implementation 'com.google.dagger:hilt-core:2.60.1'
+    implementation 'com.google.dagger:dagger:2.60.1'
+    annotationProcessor libs.hilt.compiler
+
+    // â”€â”€ Networking â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    implementation libs.retrofit
+    implementation libs.retrofit.converter.gson
+    implementation libs.okhttp
+    implementation libs.okhttp.logging
+    implementation libs.gson
+    implementation libs.socketio.client
+
+    // â”€â”€ Image Loading â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    implementation libs.glide
+    annotationProcessor libs.glide.compiler
+
+    // Maps: Mappls SDK + osmdroid
+    implementation 'com.mappls.sdk:mappls-android-sdk:9.0.4'
+    implementation 'com.mappls.sdk:annotation-plugin:2.0.0'
+    implementation 'com.mappls.sdk:direction-ui:3.0.1'
+    implementation libs.osmdroid.android
+    implementation libs.play.services.location
+
+    // â”€â”€ Secure Storage â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    implementation libs.security.crypto
+
+    // â”€â”€ Shimmer (skeleton loading) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    implementation libs.shimmer
+
+    // â”€â”€ Room (offline ride history â€” optional) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    implementation libs.room.runtime
+    annotationProcessor libs.room.compiler
+
+    // â”€â”€ Firebase (stubbed â€” add google-services.json to enable) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // implementation platform(libs.firebase.bom)
+    // implementation libs.firebase.messaging
+
+    // â”€â”€ Testing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    testImplementation libs.junit
+    testImplementation libs.mockito.core
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+    androidTestImplementation libs.mockito.android
+}

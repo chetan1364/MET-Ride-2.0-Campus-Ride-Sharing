@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="SpellCheckingInspection">
+
+    <!-- Network permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Location permissions for campus ride pickup and live tracking -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Foreground service permissions for live ride-sharing -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_LOCATION"
+        tools:ignore="ForegroundServicePermission" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Camera / Storage permissions for student ID verification -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
+    <application
+        android:name=".METRideApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.METRide"
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:targetApi="34">
+
+        <!-- Mappls SDK key: value injected at build time from local.properties -->
+        <meta-data
+            android:name="com.mappls.sdk.MAP_SDK_KEY"
+            android:value="${MAPPLS_API_KEY}" />
+        <meta-data
+            android:name="com.mappls.sdk.REST_API_KEY"
+            android:value="${MAPPLS_API_KEY}" />
+
+        <activity
+            android:name=".AccountLockedActivity"
+            android:label="Account Verification"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Launcher Activity: Welcome screen with auto-login check -->
+        <activity
+            android:name=".WelcomeActivity"
+            android:label="Welcome"
+            android:exported="true"
+            android:theme="@style/Theme.METRide.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Main single-activity host for Bottom Navigation -->
+        <activity
+            android:name=".MainActivity"
+            android:label="MET RIDE"
+            android:exported="false"
+            android:windowSoftInputMode="adjustPan" />
+
+        <!-- Authentication Activity (Login / Register / OTP) -->
+        <activity
+            android:name=".AuthActivity"
+            android:label="Sign In"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Active Ride Live GPS Tracking -->
+        <activity
+            android:name=".ui.activeride.ActiveRideActivity"
+            android:label="Active Ride"
+            android:exported="false" />
+
+        <!-- Administrator Safety & Verification Panel -->
+        <activity
+            android:name=".ui.admin.AdminActivity"
+            android:label="Admin Panel"
+            android:exported="false" />
+
+        <!-- Dedicated Verification Requests Queue & Detail -->
+        <activity
+            android:name=".ui.admin.VerificationRequestsActivity"
+            android:label="Verification Requests"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.admin.VerificationDetailActivity"
+            android:label="Verification Detail"
+            android:exported="false" />
+
+        <!-- Map screens (Passenger + Driver) -->
+        <activity
+            android:name=".PassengerMapActivity"
+            android:label="Find a ride"
+            android:exported="false" />
+
+        <activity
+            android:name=".DriverMapActivity"
+            android:label="Driver Navigation"
+            android:exported="false" />
+
+        <!-- Ride Status (passenger OTP display) -->
+        <activity
+            android:name=".RideStatusActivity"
+            android:label="Ride Status"
+            android:exported="false" />
+
+        <!-- About App Screen -->
+        <activity
+            android:name=".AboutActivity"
+            android:label="About"
+            android:exported="false" />
+
+        <!-- Live GPS Background Tracking Service -->
+        <service
+            android:name=".service.LocationForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+        <!-- FileProvider for capturing student ID cards -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_provider_paths" />
+        </provider>
+
+    </application>
+
+</manifest>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── App ──────────────────────────────────────────────────────────────── -->
+    <string name="app_name">MET Ride</string>
+    <string name="app_tagline">Carpooling for MET BKC College</string>
+    <string name="logo_met">MET</string>
+    <string name="logo_ride">Ride</string>
+
+    <!-- ── Auth ─────────────────────────────────────────────────────────────── -->
+    <string name="tab_login">Login</string>
+    <string name="tab_register">Register</string>
+    <string name="tab_admin">Admin</string>
+
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_email">College Email</string>
+    <string name="hint_email_placeholder">yourname@bkc.met.edu</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="hint_otp">Enter 6-digit OTP</string>
+
+    <string name="action_login">Login</string>
+    <string name="action_register">Create Account</string>
+    <string name="action_send_otp">Send OTP</string>
+    <string name="action_verify_otp">Verify OTP</string>
+    <string name="action_set_password">Set Password</string>
+    <string name="action_admin_login">Admin Login</string>
+    <string name="action_resend_otp">Resend OTP</string>
+
+    <string name="otp_sent_message">A 6-digit code was sent to your email</string>
+    <string name="register_step_1">Account Info</string>
+    <string name="register_step_2">Verify Email</string>
+    <string name="register_step_3">Set Password</string>
+
+    <string name="error_email_empty">Email is required</string>
+    <string name="error_email_invalid">Use your @bkc.met.edu institutional email</string>
+    <string name="error_name_empty">Full name is required</string>
+    <string name="error_password_short">Password must be at least 8 characters</string>
+    <string name="error_passwords_mismatch">Passwords do not match</string>
+    <string name="error_otp_invalid">Invalid OTP code</string>
+    <string name="error_otp_length">Enter the 6-digit OTP</string>
+
+    <!-- ── Dashboard ─────────────────────────────────────────────────────────── -->
+    <string name="greeting_prefix">Hey, </string>
+    <string name="greeting_wave">👋</string>
+    <string name="greeting_subtitle">Ready to share a ride today?</string>
+    <string name="cta_post_ride">Post a Ride</string>
+    <string name="cta_find_ride">Find a Ride</string>
+
+    <string name="stat_active_rides">Active Rides</string>
+    <string name="stat_fuel_saved">Fuel Saved Today</string>
+    <string name="stat_riders_online">Riders Online</string>
+    <string name="stat_your_rating">Your Rating</string>
+
+    <string name="section_upcoming">Upcoming Rides</string>
+    <string name="section_notifications">Notifications</string>
+    <string name="active_ride_banner">Active Ride in Progress</string>
+    <string name="action_view_ride">View Ride</string>
+
+    <!-- ── SOS ───────────────────────────────────────────────────────────────── -->
+    <string name="sos_button_label">SOS</string>
+    <string name="sos_confirm_title">Send Emergency Alert?</string>
+    <string name="sos_confirm_message">This will send your current location and a distress alert to campus admins immediately.</string>
+    <string name="sos_confirm_action">Send Alert</string>
+    <string name="sos_cancel">Cancel</string>
+    <string name="sos_sent_message">Emergency alert sent. Help is on the way.</string>
+
+    <!-- ── Post Ride ──────────────────────────────────────────────────────────── -->
+    <string name="title_post_ride">Post a Ride</string>
+    <string name="hint_origin">Pickup Location</string>
+    <string name="hint_destination">Destination</string>
+    <string name="hint_departure_time">Departure Time</string>
+    <string name="hint_seats_available">Seats Available</string>
+    <string name="hint_fare">Fare per Seat (optional)</string>
+    <string name="hint_upi_id">UPI ID (optional)</string>
+    <string name="action_pick_on_map">Pick on Map</string>
+    <string name="action_post_ride">Post Ride</string>
+    <string name="ride_posted_success">Your ride has been posted!</string>
+
+    <!-- ── Find Ride ──────────────────────────────────────────────────────────── -->
+    <string name="title_find_ride">Find a Ride</string>
+    <string name="hint_search_rides">Search rides…</string>
+    <string name="label_seats">seats</string>
+    <string name="label_fare_free">Free</string>
+    <string name="label_driver">Driver</string>
+    <string name="label_rating">Rating</string>
+    <string name="label_departing">Departing</string>
+    <string name="action_request_seat">Request Seat</string>
+    <string name="request_pending">Request Pending</string>
+    <string name="request_accepted">Accepted ✓</string>
+    <string name="request_rejected">Declined</string>
+
+    <!-- ── Active Ride ────────────────────────────────────────────────────────── -->
+    <string name="title_active_ride">Active Ride</string>
+    <string name="otp_enter_label">Enter OTP from passenger</string>
+    <string name="otp_share_label">Share this OTP with your driver</string>
+    <string name="action_verify_ride_otp">Verify &amp; Start Ride</string>
+    <string name="action_complete_ride">Complete Ride</string>
+    <string name="action_rate_driver">Rate Your Driver</string>
+    <string name="action_rate_passenger">Rate Your Passenger</string>
+    <string name="rating_title">How was your ride?</string>
+    <string name="rating_hint">Leave a review (optional)</string>
+    <string name="action_submit_rating">Submit Rating</string>
+
+    <!-- ── Profile ────────────────────────────────────────────────────────────── -->
+    <string name="title_profile">Profile</string>
+    <string name="label_rides_given">Rides Given</string>
+    <string name="label_rides_taken">Rides Taken</string>
+    <string name="label_avg_rating">Avg Rating</string>
+    <string name="label_verified">Verified</string>
+    <string name="label_pending_verification">Pending Verification</string>
+    <string name="action_edit_profile">Edit Profile</string>
+    <string name="action_upload_id">Upload ID Card</string>
+    <string name="action_save_profile">Save Changes</string>
+    <string name="action_logout">Logout</string>
+    <string name="section_ride_history">Ride History</string>
+
+    <!-- ── Notifications ──────────────────────────────────────────────────────── -->
+    <string name="title_notifications">Notifications</string>
+    <string name="action_mark_all_read">Mark all read</string>
+    <string name="empty_notifications">No notifications yet</string>
+
+    <!-- ── Admin ──────────────────────────────────────────────────────────────── -->
+    <string name="title_admin_dashboard">Admin Dashboard</string>
+    <string name="title_verifications">Pending Verifications</string>
+    <string name="title_sos_alerts">SOS Alerts</string>
+    <string name="title_ride_logs">Ride Logs</string>
+    <string name="title_manage_users">Manage Users</string>
+    <string name="action_approve">Approve</string>
+    <string name="action_reject">Reject</string>
+    <string name="action_resolve">Resolve</string>
+    <string name="action_grant_admin">Grant Admin</string>
+    <string name="action_revoke_admin">Revoke Admin</string>
+
+    <!-- ── Common / Empty States ──────────────────────────────────────────────── -->
+    <string name="empty_rides">No rides available</string>
+    <string name="empty_rides_subtitle">Be the first to post a ride!</string>
+    <string name="empty_history">No ride history yet</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="action_retry">Retry</string>
+    <string name="loading">Loading…</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_post">Post</string>
+    <string name="nav_find">Find</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- ── Accessibility ──────────────────────────────────────────────────────── -->
+    <string name="cd_sos_button">Emergency SOS button</string>
+    <string name="cd_notification_bell">Notifications</string>
+    <string name="cd_user_avatar">User profile picture</string>
+    <string name="cd_car_icon">Car icon</string>
+    <string name="cd_back_button">Go back</string>
+</resources>

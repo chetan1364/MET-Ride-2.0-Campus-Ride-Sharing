@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_main"
+    app:startDestination="@id/nav_dashboard">
+
+    <fragment
+        android:id="@+id/nav_dashboard"
+        android:name="com.metbkc.metride.ui.dashboard.DashboardFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/nav_find_ride"
+        android:name="com.metbkc.metride.ui.findride.FindRideFragment"
+        android:label="Find Ride"
+        tools:layout="@layout/fragment_find_ride" />
+
+    <fragment
+        android:id="@+id/nav_post_ride"
+        android:name="com.metbkc.metride.ui.postride.PostRideFragment"
+        android:label="Post Ride"
+        tools:layout="@layout/fragment_post_ride" />
+
+    <fragment
+        android:id="@+id/nav_requests"
+        android:name="com.metbkc.metride.ui.requests.RequestsFragment"
+        android:label="Requests &amp; Alerts"
+        tools:layout="@layout/fragment_requests" />
+
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="com.metbkc.metride.ui.profile.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
+
+</navigation>

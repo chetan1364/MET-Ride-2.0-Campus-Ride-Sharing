@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  activity_ride_status.xml — Passenger ride status screen.
+  Shows the ride OTP prominently so the passenger can share it with the driver.
+  Uses theme attrs throughout — no hardcoded #FFFFFF or #000000.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    tools:context=".RideStatusActivity">
+
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarRideStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="?attr/colorSurface"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarRideStatus"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:navigationIconTint="?attr/colorOnSurface"
+            app:title="Ride Status"
+            app:titleTextColor="?attr/colorOnSurface" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Status Header -->
+            <TextView
+                android:id="@+id/statusHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Driver on the way!"
+                android:textColor="?attr/colorOnBackground"
+                android:textSize="26sp"
+                android:fontFamily="@font/space_grotesk_bold"
+                tools:text="Driver on the way!" />
+
+            <!-- Trip Details Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardTripDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardBackgroundColor="?attr/colorSurface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/alabaster_outline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/tripDetailsText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Loading ride details..."
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp"
+                        android:lineSpacingExtra="4dp"
+                        android:fontFamily="@font/inter_regular"
+                        tools:text="Your MET Ride is arriving shortly.\nVehicle: MH-15-AB-1234" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ── OTP Card (LARGE, prominent, copyable) ── -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardRideOtp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="?attr/colorSurface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp"
+                app:strokeColor="@color/cherry_primary"
+                app:strokeWidth="2dp"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="24dp">
+
+                    <!-- Shield icon to signal security -->
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@drawable/ic_shield"
+                        app:tint="@color/cherry_primary"
+                        android:contentDescription="" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Your Ride OTP"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp"
+                        android:fontFamily="@font/inter_semibold" />
+
+                    <!-- The OTP digits — large, spaced, easy to read aloud -->
+                    <TextView
+                        android:id="@+id/tvRideOtp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="– – – – – –"
+                        android:textColor="@color/cherry_primary"
+                        android:textSize="44sp"
+                        android:letterSpacing="0.25"
+                        android:fontFamily="@font/space_grotesk_bold"
+                        android:longClickable="true"
+                        tools:text="5 8 2 9 1 4" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginHorizontal="8dp"
+                        android:gravity="center"
+                        android:text="Share this code with your driver ONLY when they arrive at pickup."
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="12sp"
+                        android:alpha="0.7"
+                        android:fontFamily="@font/inter_regular" />
+
+                    <!-- Copy button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCopyOtp"
+                        style="@style/Widget.METRide.Button.Outlined"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:layout_marginTop="16dp"
+                        android:text="Copy OTP"
+                        android:textAllCaps="false"
+                        app:icon="@drawable/ic_edit"
+                        app:cornerRadius="12dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Cancel / End Ride button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancelRide"
+                style="@style/Widget.METRide.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:layout_marginTop="28dp"
+                android:text="Cancel Ride"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:fontFamily="@font/inter_semibold"
+                app:cornerRadius="16dp" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── Spacing ─────────────────────────────────────────────────────────── -->
+    <dimen name="spacing_2">2dp</dimen>
+    <dimen name="spacing_4">4dp</dimen>
+    <dimen name="spacing_6">6dp</dimen>
+    <dimen name="spacing_8">8dp</dimen>
+    <dimen name="spacing_12">12dp</dimen>
+    <dimen name="spacing_16">16dp</dimen>
+    <dimen name="spacing_20">20dp</dimen>
+    <dimen name="spacing_24">24dp</dimen>
+    <dimen name="spacing_32">32dp</dimen>
+    <dimen name="spacing_40">40dp</dimen>
+    <dimen name="spacing_48">48dp</dimen>
+
+    <!-- ── Corner Radii ────────────────────────────────────────────────────── -->
+    <dimen name="radius_small">6dp</dimen>
+    <dimen name="radius_medium">12dp</dimen>
+    <dimen name="radius_large">18dp</dimen>
+    <dimen name="radius_xl">24dp</dimen>
+    <dimen name="radius_pill">100dp</dimen>
+
+    <!-- ── Icon Sizes ──────────────────────────────────────────────────────── -->
+    <dimen name="icon_size_small">16dp</dimen>
+    <dimen name="icon_size_medium">20dp</dimen>
+    <dimen name="icon_size_large">24dp</dimen>
+    <dimen name="icon_size_xl">32dp</dimen>
+    <dimen name="icon_size_xxl">48dp</dimen>
+
+    <!-- ── Button ──────────────────────────────────────────────────────────── -->
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_height_small">40dp</dimen>
+
+    <!-- ── Cards ───────────────────────────────────────────────────────────── -->
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="stat_card_accent_height">4dp</dimen>
+
+    <!-- ── Bottom Nav ──────────────────────────────────────────────────────── -->
+    <dimen name="bottom_nav_height">64dp</dimen>
+
+    <!-- ── OTP Input ───────────────────────────────────────────────────────── -->
+    <dimen name="otp_cell_size">48dp</dimen>
+    <dimen name="otp_cell_spacing">8dp</dimen>
+
+    <!-- ── Avatar ──────────────────────────────────────────────────────────── -->
+    <dimen name="avatar_size_small">36dp</dimen>
+    <dimen name="avatar_size_medium">56dp</dimen>
+    <dimen name="avatar_size_large">96dp</dimen>
+
+    <!-- ── Stroke ──────────────────────────────────────────────────────────── -->
+    <dimen name="stroke_width">1dp</dimen>
+    <dimen name="stroke_width_focus">2dp</dimen>
+
+    <!-- ── SOS FAB ─────────────────────────────────────────────────────────── -->
+    <dimen name="sos_button_size">40dp</dimen>
+    <dimen name="sos_corner_radius">10dp</dimen>
+
+    <!-- ── Map ─────────────────────────────────────────────────────────────── -->
+    <dimen name="map_height_half">240dp</dimen>
+    <dimen name="map_height_full">360dp</dimen>
+</resources>

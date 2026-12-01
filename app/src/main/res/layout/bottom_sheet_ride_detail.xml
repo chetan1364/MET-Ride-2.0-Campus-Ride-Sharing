@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card_glass"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Bottom Sheet Drag Handle -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_otp_cell" />
+
+    <!-- Driver Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_otp_cell">
+
+            <ImageView
+                android:id="@+id/ivSheetDriverAvatar"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_user"
+                app:tint="@color/cherry_primary"
+                android:contentDescription="Driver" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="14dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvSheetDriverName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Driver Name"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp"
+                android:fontFamily="@font/inter_semibold"
+                tools:text="Prof. R. Patil" />
+
+            <TextView
+                android:id="@+id/tvSheetDriverRole"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="MET BKC Verified Member • 4.9 ★"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="@font/inter_medium" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSheetFare"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="₹30"
+            android:textColor="@color/cherry_primary"
+            android:textSize="22sp"
+            android:fontFamily="@font/space_grotesk_bold"
+            tools:text="₹25" />
+
+    </LinearLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="16dp"
+        android:background="@color/white_alpha_08" />
+
+    <!-- Route Overview -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Origin -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/bg_tab_selected" />
+
+            <TextView
+                android:id="@+id/tvSheetOrigin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="Pickup: Nashik Road Station"
+                android:textColor="@color/dark_text_primary"
+                android:textSize="14sp"
+                android:fontFamily="@font/inter_medium" />
+
+        </LinearLayout>
+
+        <!-- Connecting line -->
+        <View
+            android:layout_width="2dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginVertical="4dp"
+            android:background="@color/white_alpha_20" />
+
+        <!-- Destination -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:src="@drawable/ic_map_pin"
+                app:tint="@color/danger_red"
+                android:contentDescription="Drop" />
+
+            <TextView
+                android:id="@+id/tvSheetDestination"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="Drop: MET BKC Campus"
+                android:textColor="@color/dark_text_primary"
+                android:textSize="14sp"
+                android:fontFamily="@font/inter_semibold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Departure Time & Available Seats -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_clock"
+            app:tint="@color/dark_text_secondary"
+            android:contentDescription="Time" />
+
+        <TextView
+            android:id="@+id/tvSheetTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Departure: 08:30 AM"
+            android:textColor="@color/dark_text_secondary"
+            android:textSize="13sp"
+            android:fontFamily="@font/inter_regular" />
+
+        <TextView
+            android:id="@+id/tvSheetSeatsAvailable"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_otp_cell"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="2 seats left"
+            android:textColor="@color/success_green_light"
+            android:textSize="12sp"
+            android:fontFamily="@font/inter_medium" />
+
+    </LinearLayout>
+
+    <!-- Request Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRequestJoin"
+        style="@style/Widget.METRide.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/cherry_primary"
+        android:text="Request to Join Ride" />
+
+    <!-- Loading Indicator -->
+    <ProgressBar
+        android:id="@+id/sheetProgressBar"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:indeterminateTint="@color/cherry_primary"
+        android:visibility="gone" />
+
+</LinearLayout>

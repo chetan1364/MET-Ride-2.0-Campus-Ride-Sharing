@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ── Cherry & Alabaster Palette Tokens ───────────────────────────────── -->
+    <!-- Alabaster background #F2F0E6, surface #FAF8F2, outline #DDD8CB -->
+    <color name="alabaster_background">#F2F0E6</color>
+    <color name="alabaster_surface">#FAF8F2</color>
+    <color name="alabaster_outline">#DDD8CB</color>
+
+    <!-- Cherry primary #9E1B32, dark #7A1226, light #C8344B, container #F6D9DE -->
+    <color name="cherry_primary">#9E1B32</color>
+    <color name="cherry_dark">#7A1226</color>
+    <color name="cherry_light">#C8344B</color>
+    <color name="cherry_container">#F6D9DE</color>
+
+    <!-- Text primary #2B1B1E, text secondary #6B5B5E -->
+    <color name="text_primary">#2B1B1E</color>
+    <color name="text_secondary">#6B5B5E</color>
+
+    <!-- Feedback: Success #2E7D5B, warning #B7791F, error #B3261E -->
+    <color name="success_color">#2E7D5B</color>
+    <color name="warning_color">#B7791F</color>
+    <color name="error_color">#B3261E</color>
+
+    <!-- ── Semantic Theme Colors (Light Default) ─────────────────────────── -->
+    <color name="theme_background">@color/alabaster_background</color>
+    <color name="theme_surface">@color/alabaster_surface</color>
+    <color name="theme_elevated">@color/alabaster_surface</color>
+    <color name="theme_overlay">@color/alabaster_outline</color>
+    <color name="theme_text_primary">@color/text_primary</color>
+    <color name="theme_text_secondary">@color/text_secondary</color>
+    <color name="theme_text_muted">@color/text_secondary</color>
+    <color name="theme_border">@color/alabaster_outline</color>
+    <color name="theme_glass_surface">@color/alabaster_surface</color>
+
+    <!-- ── Chip background variants ───────────────────────────────────────── -->
+    <color name="chip_success_bg">#E6F4EA</color>
+    <color name="chip_danger_bg">@color/cherry_container</color>
+    <color name="chip_warning_bg">#FEF3C7</color>
+    <color name="chip_info_bg">@color/cherry_container</color>
+
+    <!-- ── Stat Card Accents ──────────────────────────────────────────────── -->
+    <color name="stat_accent_1">@color/cherry_primary</color>
+    <color name="stat_accent_2">@color/success_color</color>
+    <color name="stat_accent_3">@color/cherry_light</color>
+    <color name="stat_accent_4">@color/warning_color</color>
+
+    <!-- ── Alpha / Utility ────────────────────────────────────────────────── -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+
+    <color name="white_alpha_08">#14FFFFFF</color>
+    <color name="white_alpha_12">#1FFFFFFF</color>
+    <color name="white_alpha_20">#33FFFFFF</color>
+    <color name="white_alpha_40">#66FFFFFF</color>
+
+    <color name="black_alpha_08">#14000000</color>
+    <color name="black_alpha_12">#1F000000</color>
+    <color name="black_alpha_20">#33000000</color>
+    <color name="black_alpha_40">#66000000</color>
+
+    <!-- ── Compatibility Aliases mapped directly to Cherry & Alabaster ────── -->
+    <color name="violet_primary">@color/cherry_primary</color>
+    <color name="violet_light">@color/cherry_light</color>
+    <color name="violet_dark">@color/cherry_dark</color>
+
+    <color name="sky_blue">@color/cherry_light</color>
+    <color name="sky_blue_light">@color/cherry_container</color>
+    <color name="sky_blue_dark">@color/cherry_dark</color>
+
+    <color name="magenta_accent">@color/cherry_light</color>
+    <color name="magenta_light">@color/cherry_container</color>
+    <color name="magenta_dark">@color/cherry_dark</color>
+
+    <color name="danger_red">@color/error_color</color>
+    <color name="danger_red_light">#D9534F</color>
+    <color name="danger_red_dark">@color/cherry_dark</color>
+
+    <color name="success_green">@color/success_color</color>
+    <color name="success_green_light">#4E9B79</color>
+    <color name="success_green_dark">#1F563E</color>
+
+    <color name="warning_amber">@color/warning_color</color>
+    <color name="warning_amber_light">#D69738</color>
+    <color name="warning_amber_dark">#8C5C15</color>
+
+    <color name="light_background">@color/alabaster_background</color>
+    <color name="light_surface">@color/alabaster_surface</color>
+    <color name="light_elevated">@color/alabaster_surface</color>
+    <color name="light_overlay">@color/alabaster_outline</color>
+    <color name="light_text_primary">@color/text_primary</color>
+    <color name="light_text_secondary">@color/text_secondary</color>
+    <color name="light_text_muted">@color/text_secondary</color>
+
+    <color name="dark_background">@color/alabaster_background</color>
+    <color name="dark_surface">@color/alabaster_surface</color>
+    <color name="dark_surface_card">@color/alabaster_surface</color>
+    <color name="dark_elevated">@color/alabaster_surface</color>
+    <color name="dark_overlay">@color/alabaster_outline</color>
+    <color name="dark_text_primary">@color/text_primary</color>
+    <color name="dark_text_secondary">@color/text_secondary</color>
+    <color name="dark_text_muted">@color/text_secondary</color>
+
+    <color name="bg_dark">@color/alabaster_background</color>
+    <color name="crimson_red">@color/error_color</color>
+    <color name="accent_gold">@color/warning_color</color>
+    <color name="dark_charcoal">@color/text_primary</color>
+
+</resources>

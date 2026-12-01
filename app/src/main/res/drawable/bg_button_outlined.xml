@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Outlined button background: transparent fill with Cherry border -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#269E1B32">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/transparent" />
+            <stroke android:width="1.5dp" android:color="@color/cherry_primary" />
+            <corners android:radius="@dimen/radius_medium" />
+        </shape>
+    </item>
+</ripple>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Neutralized dark override: Light theme only (colors never flip) -->
+    <color name="theme_background">@color/alabaster_background</color>
+    <color name="theme_surface">@color/alabaster_surface</color>
+    <color name="theme_elevated">@color/alabaster_surface</color>
+    <color name="theme_overlay">@color/alabaster_outline</color>
+    <color name="theme_text_primary">@color/text_primary</color>
+    <color name="theme_text_secondary">@color/text_secondary</color>
+    <color name="theme_text_muted">@color/text_secondary</color>
+    <color name="theme_border">@color/alabaster_outline</color>
+    <color name="theme_glass_surface">@color/alabaster_surface</color>
+</resources>

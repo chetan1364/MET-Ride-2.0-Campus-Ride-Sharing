@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FA0B0F19">
+
+    <!-- Zoomable Image View -->
+    <com.metbkc.metride.ui.widget.ZoomableImageView
+        android:id="@+id/ivFullZoomable"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Full document view" />
+
+    <!-- Top Controls Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="#B3000000"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <FrameLayout
+            android:id="@+id/btnViewerClose"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_card_glass"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_close"
+                app:tint="@color/white"
+                android:contentDescription="Close" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvViewerTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Document Viewer"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:fontFamily="@font/space_grotesk_bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Pinch to zoom • Drag to pan • Double-tap to reset"
+                android:textColor="@color/white"
+                android:alpha="0.65"
+                android:textSize="11sp"
+                android:fontFamily="@font/inter_regular" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Loading Indicator -->
+    <ProgressBar
+        android:id="@+id/progressViewer"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/cherry_primary" />
+
+    <!-- Error message if expired or failed -->
+    <TextView
+        android:id="@+id/tvViewerError"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:padding="24dp"
+        android:text="Failed to load image.\nThe link may have expired. Refreshing..."
+        android:textAlignment="center"
+        android:textColor="@color/danger_red"
+        android:textSize="14sp"
+        android:fontFamily="@font/inter_medium"
+        android:visibility="gone" />
+
+</FrameLayout>

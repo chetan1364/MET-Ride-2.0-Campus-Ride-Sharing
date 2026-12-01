@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layoutMapFallback"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/theme_surface"
+    android:visibility="gone">
+
+    <ImageView
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@drawable/ic_map_pin"
+        app:tint="@color/cherry_primary"
+        android:contentDescription="Map status icon" />
+
+    <TextView
+        android:id="@+id/tvMapFallbackTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Map unavailable"
+        android:textColor="@color/theme_text_primary"
+        android:textSize="17sp"
+        android:fontFamily="@font/space_grotesk_bold" />
+
+    <TextView
+        android:id="@+id/tvMapFallbackSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:text="Ride details, route points, and OTP verification remain fully active."
+        android:textColor="@color/theme_text_secondary"
+        android:textSize="13sp"
+        android:fontFamily="@font/inter_regular" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRetryMap"
+        style="@style/Widget.METRide.Button.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:text="Map unavailable, retry"
+        android:textAllCaps="false"
+        app:cornerRadius="12dp" />
+
+</LinearLayout>

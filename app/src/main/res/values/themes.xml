@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         MET Ride — Cherry & Alabaster Light Theme
+         ════════════════════════════════════════════════════════════════════ -->
+    <style name="Theme.METRide" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <!-- ── Primary (Cherry) ── -->
+        <item name="colorPrimary">@color/cherry_primary</item>
+        <item name="colorPrimaryDark">@color/cherry_dark</item>
+        <item name="colorPrimaryVariant">@color/cherry_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- ── Secondary (Cherry Light) ── -->
+        <item name="colorSecondary">@color/cherry_light</item>
+        <item name="colorSecondaryVariant">@color/cherry_dark</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- ── Background, Surface & Outline (Alabaster) ── -->
+        <item name="android:colorBackground">@color/alabaster_background</item>
+        <item name="colorSurface">@color/alabaster_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorOutline">@color/alabaster_outline</item>
+
+        <!-- ── Error ── -->
+        <item name="colorError">@color/error_color</item>
+        <item name="colorOnError">@color/white</item>
+
+        <!-- ── Status bar & navigation bar (dark icons on light bg) ── -->
+        <item name="android:statusBarColor">@color/alabaster_background</item>
+        <item name="android:navigationBarColor">@color/alabaster_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- ── Typography ── -->
+        <item name="fontFamily">@font/inter_regular</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+
+        <!-- ── Shape ── -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.METRide.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.METRide.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.METRide.Large</item>
+
+        <!-- ── Widget overrides ── -->
+        <item name="materialButtonStyle">@style/Widget.METRide.Button.Primary</item>
+        <item name="textInputStyle">@style/Widget.METRide.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.METRide.Card</item>
+        <item name="bottomNavigationStyle">@style/Widget.METRide.BottomNavigation</item>
+        <item name="tabStyle">@style/Widget.METRide.Tab</item>
+
+        <!-- ── Elevation overlay (light mode: no tinted overlay) ── -->
+        <item name="elevationOverlayEnabled">false</item>
+
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         Splash screen theme
+         ════════════════════════════════════════════════════════════════════ -->
+    <style name="Theme.METRide.Splash" parent="Theme.METRide">
+        <item name="android:windowBackground">@color/alabaster_background</item>
+        <item name="android:windowFullscreen">false</item>
+    </style>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         Shape appearances
+         ════════════════════════════════════════════════════════════════════ -->
+    <style name="ShapeAppearance.METRide.Small" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerSize">6dp</item>
+    </style>
+
+    <style name="ShapeAppearance.METRide.Medium" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.METRide.Large" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <style name="ShapeAppearance.METRide.ExtraLarge" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <style name="ShapeAppearance.METRide.Pill" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerSize">50%</item>
+    </style>
+
+</resources>

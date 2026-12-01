@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  activity_driver_map.xml — Driver map: shows route, live vehicle position, passenger pickup marker.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
+
+    <!-- OSMDroid MapView (full screen) -->
+    <org.osmdroid.views.MapView
+        android:id="@+id/driverMapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Map Unavailable Fallback View -->
+    <include
+        android:id="@+id/layoutMapFallback"
+        layout="@layout/view_map_fallback"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <FrameLayout
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_card_glass"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/light_text_primary"
+                android:contentDescription="Back" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/driverStatusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="Ride Request"
+            android:textColor="@color/light_text_primary"
+            android:textSize="17sp"
+            android:fontFamily="@font/space_grotesk_bold"
+            android:background="@drawable/bg_card_glass"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp" />
+
+    </LinearLayout>
+
+    <!-- Bottom driver action card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardDriverAction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="?attr/colorSurface"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="12dp"
+        app:strokeColor="@color/alabaster_outline"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <!-- Route -->
+            <TextView
+                android:id="@+id/tvDriverRouteLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pickup → Drop-off"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="16sp"
+                android:fontFamily="@font/space_grotesk_bold" />
+
+            <!-- ETA + distance row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/ic_clock"
+                    app:tint="@color/cherry_light"
+                    android:contentDescription="" />
+
+                <TextView
+                    android:id="@+id/tvDriverEta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="— min"
+                    android:textColor="@color/cherry_light"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/inter_semibold" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="14dp"
+                    android:layout_marginHorizontal="12dp"
+                    android:background="@color/alabaster_outline" />
+
+                <TextView
+                    android:id="@+id/tvDriverDistance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="— km"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/inter_regular" />
+
+            </LinearLayout>
+
+            <!-- Map error notice -->
+            <TextView
+                android:id="@+id/tvDriverMapError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text=""
+                android:textColor="@color/error_color"
+                android:textSize="12sp"
+                android:fontFamily="@font/inter_regular"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAcceptRide"
+                style="@style/Widget.METRide.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="14dp"
+                android:text="Accept Ride"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:fontFamily="@font/space_grotesk_bold"
+                app:backgroundTint="@color/cherry_primary"
+                app:cornerRadius="16dp" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
